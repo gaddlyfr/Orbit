@@ -38,7 +38,7 @@ final class SuiteModelTests: XCTestCase {
         let plist: [String: Any] = ["CFBundleIdentifier": "com.local.lumen", "CFBundleShortVersionString": "1.2.0"]
         try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0).write(to: contents.appending(path: "Info.plist"))
 
-        let model = SuiteModel(fetcher: FakeFetcher(), applicationDirectories: [dir])
+        let model = SuiteModel(fetcher: FakeFetcher(), applicationDirectories: [dir], runningBundleIDs: { [] })
         let lumen = SuiteApp.all.first { $0.name == "Lumen" }!
         let sift = SuiteApp.all.first { $0.name == "Sift" }!
         XCTAssertEqual(model.status(of: lumen).installedVersion, "1.2.0")
@@ -52,5 +52,7 @@ final class SuiteModelTests: XCTestCase {
         XCTAssertTrue(model.status(of: sift).canInstall)
         XCTAssertNotNil(model.checkError, "Flurry się nie sprawdził — komunikat o błędzie")
         XCTAssertEqual(model.installedCount, 1)
+        // Lumen nie działa (atrapa) → kandydat do automatycznej aktualizacji; Sift nie jest zainstalowany → nie.
+        XCTAssertEqual(model.autoUpdateCandidates.map(\.name), ["Lumen"])
     }
 }

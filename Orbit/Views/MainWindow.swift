@@ -60,8 +60,15 @@ struct MainWindow: View {
                         get: { model.launchAtLogin },
                         set: { model.setLaunchAtLogin($0) }
                     ))
+                    Toggle("Aktualizuj samodzielnie aplikacje, które nie są uruchomione", isOn: Binding(
+                        get: { model.autoUpdateApps },
+                        set: { model.autoUpdateApps = $0 }
+                    ))
+                    Text("Uruchomione aplikacje aktualizują się same (pobierają nową wersję i uruchamiają się ponownie).")
+                        .font(.caption)
+                        .foregroundStyle(Theme.Colors.textSecondary)
                     UpdateSettingsSection(checker: model.updates)
-                    Text("Orbit sprawdza wersje na GitHubie co 6 godzin. Instaluje i aktualizuje tylko po kliknięciu: pobiera paczkę z wydania, sprawdza podpis, wersję i identyfikator aplikacji, a starą wersję przenosi do Kosza.")
+                    Text("Orbit sprawdza wersje na GitHubie co 6 godzin. Przy każdej instalacji pobiera paczkę z wydania, sprawdza podpis, wersję i identyfikator aplikacji, a starą wersję przenosi do Kosza.")
                         .font(.caption)
                         .foregroundStyle(Theme.Colors.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)

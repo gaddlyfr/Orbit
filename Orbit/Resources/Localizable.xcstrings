@@ -31,6 +31,16 @@
         }
       }
     },
+    "Aktualizuj samodzielnie aplikacje, które nie są uruchomione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatically update apps that aren't running"
+          }
+        }
+      }
+    },
     "Aktualizuj wszystko (%lld)": {
       "localizations": {
         "en": {
@@ -77,6 +87,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installing…"
+          }
+        }
+      }
+    },
+    "Instaluj aktualizacje samodzielnie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install updates automatically"
           }
         }
       }
@@ -141,6 +161,16 @@
         }
       }
     },
+    "Nowa wersja pobiera się w tle, a aplikacja uruchamia się ponownie na sekundę — nic nie musisz klikać. Sprawdzanie łączy się tylko z publicznym API GitHuba; stara wersja trafia do Kosza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The new version downloads in the background and the app restarts for a second — nothing to click. Checking only connects to GitHub's public API; the old version goes to the Trash."
+          }
+        }
+      }
+    },
     "Orbit": {
       "localizations": {
         "en": {
@@ -152,11 +182,22 @@
       }
     },
     "Orbit sprawdza wersje na GitHubie co 6 godzin. Instaluje i aktualizuje tylko po kliknięciu: pobiera paczkę z wydania, sprawdza podpis, wersję i identyfikator aplikacji, a starą wersję przenosi do Kosza.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Orbit checks versions on GitHub every 6 hours. It installs and updates only when you click: it downloads the release package, verifies the signature, version and app identifier, and moves the old version to the Trash."
+          }
+        }
+      }
+    },
+    "Orbit sprawdza wersje na GitHubie co 6 godzin. Przy każdej instalacji pobiera paczkę z wydania, sprawdza podpis, wersję i identyfikator aplikacji, a starą wersję przenosi do Kosza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orbit checks versions on GitHub every 6 hours. For every install it downloads the release package, verifies the signature, version and app identifier, and moves the old version to the Trash."
           }
         }
       }
@@ -291,7 +332,18 @@
         }
       }
     },
+    "Sprawdzaj aktualizacje automatycznie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates automatically"
+          }
+        }
+      }
+    },
     "Sprawdzaj aktualizacje automatycznie (raz dziennie)": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -302,11 +354,22 @@
       }
     },
     "Sprawdzanie łączy się tylko z publicznym API GitHuba. Aktualizacja instaluje się dopiero po kliknięciu „Zainstaluj” — stara wersja trafia do Kosza.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Checking only connects to GitHub's public API. An update installs only when you click “Install” — the old version goes to the Trash."
+          }
+        }
+      }
+    },
+    "Sprawdzanie łączy się tylko z publicznym API GitHuba. Aktualizacja instaluje się po kliknięciu „Zainstaluj” — stara wersja trafia do Kosza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking only connects to GitHub's public API. An update installs when you click “Install” — the old version goes to the Trash."
           }
         }
       }
@@ -391,6 +454,16 @@
         }
       }
     },
+    "Uruchomione aplikacje aktualizują się same (pobierają nową wersję i uruchamiają się ponownie).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running apps update themselves (they download the new version and restart)."
+          }
+        }
+      }
+    },
     "Ustawienia": {
       "localizations": {
         "en": {
@@ -467,6 +540,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quit"
+          }
+        }
+      }
+    },
+    "Zaktualizowano do wersji %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated to version %@"
+          }
+        }
+      }
+    },
+    "Zamknij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         }
       }

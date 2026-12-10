@@ -55,12 +55,20 @@ final class SuiteModel {
     private(set) var lastChecked: Date?
     private(set) var checkError: String?
     var launchAtLogin = SMAppService.mainApp.status == .enabled
+    /// Aktualizuj samodzielnie aplikacje, które nie są uruchomione (uruchomione aktualizują się same).
+    var autoUpdateApps: Bool {
+        didSet {
+            UserDefaults.standard.set(autoUpdateApps, forKey: "autoUpdateApps")
+            if autoUpdateApps { Task { await autoUpdate() } }
+        }
+    }
     let updates = UpdateChecker(repository: "Orbit")
 
     @ObservationIgnored private let fetcher: ReleaseFetching
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private let applicationDirectories: [URL]
+    @ObservationIgnored private let runningBundleIDs: () -> Set<String>
 
     static var isRunningTests: Bool {
         ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
@@ -68,9 +76,12 @@ final class SuiteModel {
 
     init(fetcher: ReleaseFetching = GitHubReleaseFetcher(),
          applicationDirectories: [URL] = [URL(fileURLWithPath: "/Applications"),
-                                          FileManager.default.homeDirectoryForCurrentUser.appending(path: "Applications")]) {
+                                          FileManager.default.homeDirectoryForCurrentUser.appending(path: "Applications")],
+         runningBundleIDs: @escaping () -> Set<String> = { Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier)) }) {
+        self.runningBundleIDs = runningBundleIDs
         self.fetcher = fetcher
         self.applicationDirectories = applicationDirectories
+        autoUpdateApps = UserDefaults.standard.object(forKey: "autoUpdateApps") as? Bool ?? true
         refreshLocal()
         guard !Self.isRunningTests else { return }
         let center = NSWorkspace.shared.notificationCenter
@@ -98,7 +109,7 @@ final class SuiteModel {
 
     /// Zainstalowane wersje i to, czy aplikacje działają (bez sieci).
     func refreshLocal() {
-        let running = Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
+        let running = runningBundleIDs()
         for app in SuiteApp.all {
             var status = statuses[app.id] ?? AppStatus()
             status.installedURL = locate(app)
@@ -137,6 +148,19 @@ final class SuiteModel {
         checkError = failed ? String(localized: "Nie udało się sprawdzić wszystkich aplikacji. Sprawdź połączenie z internetem.") : nil
         lastChecked = Date()
         refreshLocal()
+        await autoUpdate()
+    }
+
+    /// Zainstalowane, nieuruchomione aplikacje z nowszą wersją — do aktualizacji bez pytania.
+    var autoUpdateCandidates: [SuiteApp] {
+        updatesAvailable.filter { !status(of: $0).isRunning && status(of: $0).canInstall && operation(of: $0) == .idle }
+    }
+
+    private func autoUpdate() async {
+        guard autoUpdateApps, !Self.isRunningTests else { return }
+        for app in autoUpdateCandidates {
+            await installOrUpdate(app)
+        }
     }
 
     // MARK: Akcje
