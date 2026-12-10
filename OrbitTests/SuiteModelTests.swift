@@ -12,7 +12,7 @@ final class SuiteModelTests: XCTestCase {
 
     func testCatalogIsUnique() {
         XCTAssertEqual(Set(SuiteApp.all.map(\.bundleID)).count, SuiteApp.all.count)
-        XCTAssertEqual(SuiteApp.all.map(\.name), ["Sift", "Lumen", "Period", "Flurry"])
+        XCTAssertEqual(SuiteApp.all.map(\.name), ["Sift", "Lumen", "Period", "Flurry", "Ferry"])
     }
 
     func testStatusKind() {

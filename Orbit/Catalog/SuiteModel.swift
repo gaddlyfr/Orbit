@@ -20,6 +20,8 @@ struct SuiteApp: Identifiable, Hashable, Sendable {
                  tagline: String(localized: "Plan lekcji i zastępstwa z Librusa"), symbol: "bell.fill"),
         SuiteApp(name: "Flurry", bundleID: "com.local.flurry", repository: "Flurry",
                  tagline: String(localized: "Pogoda jako śnieg i deszcz na ekranie"), symbol: "snowflake"),
+        SuiteApp(name: "Ferry", bundleID: "com.local.ferry", repository: "Ferry",
+                 tagline: String(localized: "Pliki i schowek między Makiem a Windowsem"), symbol: "arrow.left.arrow.right.circle"),
     ]
 }
 

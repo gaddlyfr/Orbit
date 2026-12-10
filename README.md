@@ -6,7 +6,7 @@ Wszystkie moje aplikacje na Maca w jednym miejscu — w pasku menu.
 
 ## Co robi
 
-- Pokazuje **Sift**, **Lumen**, **Period** i **Flurry**: która jest zainstalowana, w jakiej wersji i czy działa.
+- Pokazuje **Sift**, **Lumen**, **Period**, **Flurry** i **Ferry**: która jest zainstalowana, w jakiej wersji i czy działa.
 - **Instaluje** brakujące aplikacje jednym kliknięciem (z wydań na GitHubie).
 - **Aktualizuje** — pojedynczo albo wszystkie naraz. Działającą aplikację zamyka, podmienia i uruchamia ponownie.
 - **Uruchamia i zamyka** aplikacje; prawy przycisk → „Pokaż w Finderze”, strona wydania.

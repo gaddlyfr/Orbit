@@ -252,6 +252,16 @@
         }
       }
     },
+    "Pliki i schowek między Makiem a Windowsem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files and clipboard between Mac and Windows"
+          }
+        }
+      }
+    },
     "Pobieranie…": {
       "localizations": {
         "en": {
