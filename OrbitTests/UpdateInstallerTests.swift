@@ -42,6 +42,23 @@ final class UpdateInstallerTests: XCTestCase {
         XCTAssertEqual(Bundle(url: installed)?.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String, "1.1.0")
     }
 
+    /// Wersja po aktualizacji w tym samym miejscu ma być nowa, nawet gdy proces wcześniej
+    /// odczytał starą (Bundle(url:) trzyma ją w pamięci — przez to Orbit pokazywał dalej „Aktualizuj”).
+    func testInstalledVersionIsFreshAfterInPlaceUpdate() async throws {
+        let old = try makeZip(bundleID: "com.local.test", version: "1.0.0")
+        let target = work.appending(path: "Applications/Test.app")
+        try FileManager.default.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try UpdateInstaller.run("/usr/bin/ditto", ["-x", "-k", old.path, target.deletingLastPathComponent().path])
+        _ = Bundle(url: target)?.infoDictionary // tak jak wcześniejsze odświeżenie listy w Orbit
+        XCTAssertEqual(BundleInfo(appURL: target)?.version, "1.0.0")
+
+        let new = try makeZip(bundleID: "com.local.test", version: "1.1.0")
+        _ = try await UpdateInstaller.install(from: new, expectedVersion: "1.1.0", bundleID: "com.local.test",
+                                              target: target, moveOldToTrash: false)
+        XCTAssertEqual(BundleInfo(appURL: target)?.version, "1.1.0")
+        XCTAssertEqual(BundleInfo(appURL: target)?.bundleID, "com.local.test")
+    }
+
     func testRejectsWrongBundleAndVersion() async throws {
         let target = work.appending(path: "Test.app")
         let other = try makeZip(bundleID: "com.evil.app", version: "1.1.0")

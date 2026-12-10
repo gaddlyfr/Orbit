@@ -113,7 +113,7 @@ final class SuiteModel {
         for app in SuiteApp.all {
             var status = statuses[app.id] ?? AppStatus()
             status.installedURL = locate(app)
-            status.installedVersion = status.installedURL.flatMap { Bundle(url: $0)?.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String }
+            status.installedVersion = status.installedURL.flatMap { BundleInfo(appURL: $0)?.version }
             status.isRunning = running.contains(app.bundleID)
             statuses[app.id] = status
         }
@@ -123,7 +123,7 @@ final class SuiteModel {
     func locate(_ app: SuiteApp) -> URL? {
         for directory in applicationDirectories {
             let url = directory.appending(path: app.name + ".app")
-            if Bundle(url: url)?.bundleIdentifier == app.bundleID { return url }
+            if BundleInfo(appURL: url)?.bundleID == app.bundleID { return url }
         }
         if !Self.isRunningTests, let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: app.bundleID),
            !url.path.contains("/Build/Products/"), !url.path.contains("/build/") {

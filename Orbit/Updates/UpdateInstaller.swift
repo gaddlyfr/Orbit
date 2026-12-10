@@ -91,10 +91,10 @@ enum UpdateInstaller {
     /// Szuka pakietu .app w rozpakowanym katalogu i sprawdza go.
     static func validate(in directory: URL, bundleID: String, expectedVersion: String) throws -> URL {
         let contents = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
-        guard let app = contents.first(where: { $0.pathExtension == "app" }), let bundle = Bundle(url: app) else { throw InstallError.noApp }
-        let id = bundle.bundleIdentifier ?? "?"
+        guard let app = contents.first(where: { $0.pathExtension == "app" }), let info = BundleInfo(appURL: app) else { throw InstallError.noApp }
+        let id = info.bundleID ?? "?"
         guard id == bundleID else { throw InstallError.wrongBundle(id) }
-        let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+        let version = info.version ?? "?"
         guard VersionComparator.components(version) == VersionComparator.components(expectedVersion) else {
             throw InstallError.wrongVersion(version)
         }
