@@ -1,0 +1,486 @@
+{
+  "sourceLanguage": "pl",
+  "strings": {
+    "%@ · aktualna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · up to date"
+          }
+        }
+      }
+    },
+    "%@ → %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ → %2$@"
+          }
+        }
+      }
+    },
+    "Aktualizuj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        }
+      }
+    },
+    "Aktualizuj wszystko (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update all (%lld)"
+          }
+        }
+      }
+    },
+    "Dostępna nowa wersja: %@ (masz %@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New version available: %1$@ (you have %2$@)."
+          }
+        }
+      }
+    },
+    "Dostępna wersja %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ available"
+          }
+        }
+      }
+    },
+    "Działa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        }
+      }
+    },
+    "Instalowanie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing…"
+          }
+        }
+      }
+    },
+    "Masz najnowszą wersję (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're up to date (%@)."
+          }
+        }
+      }
+    },
+    "Nie udało się podmienić aplikacji: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't replace the app: %@"
+          }
+        }
+      }
+    },
+    "Nie udało się sprawdzić aktualizacji.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check for updates."
+          }
+        }
+      }
+    },
+    "Nie udało się sprawdzić wszystkich aplikacji. Sprawdź połączenie z internetem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check all apps. Check your internet connection."
+          }
+        }
+      }
+    },
+    "Nie zainstalowano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not installed"
+          }
+        }
+      }
+    },
+    "Nie zainstalowano · najnowsza %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not installed · latest %@"
+          }
+        }
+      }
+    },
+    "Orbit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orbit"
+          }
+        }
+      }
+    },
+    "Orbit sprawdza wersje na GitHubie co 6 godzin. Instaluje i aktualizuje tylko po kliknięciu: pobiera paczkę z wydania, sprawdza podpis, wersję i identyfikator aplikacji, a starą wersję przenosi do Kosza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orbit checks versions on GitHub every 6 hours. It installs and updates only when you click: it downloads the release package, verifies the signature, version and app identifier, and moves the old version to the Trash."
+          }
+        }
+      }
+    },
+    "Otwórz Orbit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Orbit"
+          }
+        }
+      }
+    },
+    "Paczka ma inną wersję (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package has a different version (%@)."
+          }
+        }
+      }
+    },
+    "Paczka nie pochodzi z GitHuba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package isn't from GitHub."
+          }
+        }
+      }
+    },
+    "Paczka zawiera inną aplikację (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package contains a different app (%@)."
+          }
+        }
+      }
+    },
+    "Plan lekcji i zastępstwa z Librusa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timetable and substitutions from Librus"
+          }
+        }
+      }
+    },
+    "Pobieranie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading…"
+          }
+        }
+      }
+    },
+    "Pobierz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "Pobierz %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download %@"
+          }
+        }
+      }
+    },
+    "Pobierze nową wersję, podmieni aplikację i uruchomi ją ponownie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads the new version, replaces the app and relaunches it"
+          }
+        }
+      }
+    },
+    "Podpis aplikacji w paczce jest nieprawidłowy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app signature in the package is invalid."
+          }
+        }
+      }
+    },
+    "Pogoda jako śnieg i deszcz na ekranie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather as snow and rain on your screen"
+          }
+        }
+      }
+    },
+    "Pokaż w Finderze": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in Finder"
+          }
+        }
+      }
+    },
+    "Ponowne uruchamianie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaunching…"
+          }
+        }
+      }
+    },
+    "Sprawdzaj aktualizacje automatycznie (raz dziennie)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates automatically (once a day)"
+          }
+        }
+      }
+    },
+    "Sprawdzanie łączy się tylko z publicznym API GitHuba. Aktualizacja instaluje się dopiero po kliknięciu „Zainstaluj” — stara wersja trafia do Kosza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking only connects to GitHub's public API. An update installs only when you click “Install” — the old version goes to the Trash."
+          }
+        }
+      }
+    },
+    "Sprawdzanie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifying…"
+          }
+        }
+      }
+    },
+    "Sprawdzono %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked %@"
+          }
+        }
+      }
+    },
+    "Sprawdź aktualizacje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates"
+          }
+        }
+      }
+    },
+    "Sprawdź teraz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check now"
+          }
+        }
+      }
+    },
+    "Sprzątanie i optymalizacja Maca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac cleanup and optimization"
+          }
+        }
+      }
+    },
+    "Strona wydania na GitHubie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Release page on GitHub"
+          }
+        }
+      }
+    },
+    "Uruchamiaj Orbit po zalogowaniu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch Orbit at login"
+          }
+        }
+      }
+    },
+    "Uruchom": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch"
+          }
+        }
+      }
+    },
+    "Ustawienia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "W paczce nie ma aplikacji.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package contains no app."
+          }
+        }
+      }
+    },
+    "Wersja %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Wszystkie moje aplikacje w jednym miejscu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All my apps in one place"
+          }
+        }
+      }
+    },
+    "Zainstalowane: %lld z %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed: %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Zainstaluj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install"
+          }
+        }
+      }
+    },
+    "Zainstaluj %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install %@"
+          }
+        }
+      }
+    },
+    "Zakończ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        }
+      }
+    },
+    "Żywa tapeta i wygaszacz ekranu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live wallpaper and screen saver"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
