@@ -169,7 +169,7 @@ final class SuiteModel {
 
     /// Gdzie zainstalować: tam, gdzie już jest, albo /Applications (gdy brak uprawnień — ~/Applications).
     func installTarget(for app: SuiteApp) -> URL {
-        if let existing = status(of: app).installedURL { return existing }
+        if let existing = status(of: app).installedURL { return UpdateInstaller.installTarget(for: existing) }
         let system = applicationDirectories[0]
         if FileManager.default.isWritableFile(atPath: system.path) { return system.appending(path: app.name + ".app") }
         let user = applicationDirectories.count > 1 ? applicationDirectories[1] : system
