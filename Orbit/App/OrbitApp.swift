@@ -31,4 +31,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSApp.appearance = NSAppearance(named: .darkAqua)
     }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        if !SuiteModel.isRunningTests { MoveToApplications.offerIfNeeded() }
+    }
 }
