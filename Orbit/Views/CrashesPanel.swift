@@ -10,7 +10,7 @@ struct CrashesPanel: View {
         VStack(alignment: .leading, spacing: 0) {
             PanelHeader("Awarie", symbol: "exclamationmark.octagon",
                         subtitle: groups.isEmpty ? "Żadna z aplikacji nie zamknęła się nieoczekiwanie w ostatnich 30 dniach."
-                            : "Ostatnie 30 dni. „Kopiuj diagnostykę” daje opis do wklejenia Claude albo do zgłoszenia.") {
+                            : "Ostatnie 30 dni. „Kopiuj diagnostykę” daje krótki opis do wklejenia albo do zgłoszenia.") {
                 if crashes.unseenCount > 0 {
                     Button("Oznacz wszystkie jako przejrzane") { crashes.markAllSeen() }
                         .buttonStyle(.subtle)

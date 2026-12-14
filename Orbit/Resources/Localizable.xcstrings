@@ -342,12 +342,12 @@
         }
       }
     },
-    "Ostatnie 30 dni. „Kopiuj diagnostykę” daje opis do wklejenia Claude albo do zgłoszenia.": {
+    "Ostatnie 30 dni. „Kopiuj diagnostykę” daje krótki opis do wklejenia albo do zgłoszenia.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last 30 days. “Copy diagnostics” gives a summary to paste to Claude or into an issue."
+            "value": "Last 30 days. “Copy diagnostics” gives a short summary to paste anywhere or into an issue."
           }
         }
       }

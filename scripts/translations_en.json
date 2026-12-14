@@ -73,7 +73,6 @@
     "Nowa": "New",
     "Nowe awarie: %lld": "New crashes: %lld",
     "Orbit czyta raporty awarii z ~/Library/Logs/DiagnosticReports. Nic nie wysyła — zgłoszenie na GitHubie tylko po kliknięciu.": "Orbit reads crash reports from ~/Library/Logs/DiagnosticReports. Nothing is sent — a GitHub issue is opened only when you click.",
-    "Ostatnie 30 dni. „Kopiuj diagnostykę” daje opis do wklejenia Claude albo do zgłoszenia.": "Last 30 days. “Copy diagnostics” gives a summary to paste to Claude or into an issue.",
     "Otwórz w Konsoli": "Open in Console",
     "Oznacz jako przejrzane": "Mark as reviewed",
     "Oznacz wszystkie jako przejrzane": "Mark all as reviewed",
@@ -85,6 +84,7 @@
     "Wersja %@ · %@": "Version %@ · %@",
     "Więcej": "More",
     "Zgłoś na GitHubie": "Report on GitHub",
-    "Żadna z aplikacji nie zamknęła się nieoczekiwanie w ostatnich 30 dniach.": "None of the apps quit unexpectedly in the last 30 days."
+    "Żadna z aplikacji nie zamknęła się nieoczekiwanie w ostatnich 30 dniach.": "None of the apps quit unexpectedly in the last 30 days.",
+    "Ostatnie 30 dni. „Kopiuj diagnostykę” daje krótki opis do wklejenia albo do zgłoszenia.": "Last 30 days. “Copy diagnostics” gives a short summary to paste anywhere or into an issue."
   }
 }
