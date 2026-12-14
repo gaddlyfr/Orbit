@@ -15,6 +15,7 @@ struct MainWindow: View {
                             Label("Sprawdź aktualizacje", systemImage: "arrow.clockwise")
                         }
                         .buttonStyle(.subtle)
+                        .keyboardShortcut("r")
                         .disabled(model.isChecking)
                         if let checked = model.lastChecked {
                             Text("Sprawdzono \(checked.formatted(.relative(presentation: .named)))")
