@@ -65,6 +65,7 @@ final class SuiteModel {
         }
     }
     let updates = UpdateChecker(repository: "Orbit")
+    let crashes: CrashMonitor
 
     @ObservationIgnored private let fetcher: ReleaseFetching
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
@@ -79,8 +80,13 @@ final class SuiteModel {
     init(fetcher: ReleaseFetching = GitHubReleaseFetcher(),
          applicationDirectories: [URL] = [URL(fileURLWithPath: "/Applications"),
                                           FileManager.default.homeDirectoryForCurrentUser.appending(path: "Applications")],
-         runningBundleIDs: @escaping () -> Set<String> = { Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier)) }) {
+         runningBundleIDs: @escaping () -> Set<String> = { Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier)) },
+         crashes: CrashMonitor? = nil) {
         self.runningBundleIDs = runningBundleIDs
+        // W testach monitor awarii nie czyta prawdziwych raportów ani ustawień Orbit.
+        self.crashes = crashes ?? (Self.isRunningTests
+            ? CrashMonitor(directories: [], defaults: UserDefaults(suiteName: "com.local.orbit.tests") ?? .standard)
+            : CrashMonitor())
         self.fetcher = fetcher
         self.applicationDirectories = applicationDirectories
         autoUpdateApps = UserDefaults.standard.object(forKey: "autoUpdateApps") as? Bool ?? true
@@ -98,6 +104,7 @@ final class SuiteModel {
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
         updates.startAutomaticChecks()
+        self.crashes.start()
         Task { await checkReleases() }
     }
 
