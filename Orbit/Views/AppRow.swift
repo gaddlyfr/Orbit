@@ -12,14 +12,12 @@ struct AppRow: View {
         let operation = model.operation(of: app)
         HStack(spacing: Theme.Spacing.m) {
             icon(status)
-                .frame(width: 40, height: 40)
+                .frame(width: 44, height: 44)
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(app.name).font(.headline).foregroundStyle(Theme.Colors.textPrimary)
+                HStack(spacing: 8) {
+                    Text(app.name).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.Colors.textPrimary)
                     if status.isRunning {
-                        Circle().fill(Color.green).frame(width: 7, height: 7)
-                            .help(Text("Działa"))
-                            .accessibilityLabel(Text("Działa"))
+                        StatusPill("Działa", tone: .success)
                     }
                 }
                 if showsTagline {
@@ -35,7 +33,6 @@ struct AppRow: View {
             Spacer(minLength: Theme.Spacing.s)
             actions(status, operation: operation)
         }
-        .padding(.vertical, 6)
         .contextMenu {
             if status.installedURL != nil {
                 Button(status.isRunning ? "Zakończ" : "Uruchom") { status.isRunning ? model.quit(app) : model.open(app) }
@@ -50,9 +47,7 @@ struct AppRow: View {
         if let url = status.installedURL {
             Image(nsImage: NSWorkspace.shared.icon(forFile: url.path)).resizable()
         } else {
-            RoundedRectangle(cornerRadius: 9)
-                .fill(Theme.Colors.elevated)
-                .overlay(Image(systemName: app.symbol).foregroundStyle(Theme.accentGradient))
+            IconTile(symbol: app.symbol, size: 40)
         }
     }
 
@@ -80,16 +75,17 @@ struct AppRow: View {
             switch status.kind {
             case .notInstalled:
                 Button("Zainstaluj") { Task { await model.installOrUpdate(app) } }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.glow)
                     .disabled(!status.canInstall)
             case .updateAvailable:
                 Button("Aktualizuj") { Task { await model.installOrUpdate(app) } }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.glow)
                     .disabled(!status.canInstall)
             case .upToDate, .unknown:
                 Button(status.isRunning ? "Zakończ" : "Uruchom") {
                     status.isRunning ? model.quit(app) : model.open(app)
                 }
+                .buttonStyle(.subtle)
             }
         }
     }

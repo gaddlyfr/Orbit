@@ -7,57 +7,55 @@ struct MenuBarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-            HStack(spacing: Theme.Spacing.s) {
-                Image(systemName: "circle.hexagongrid.circle.fill")
-                    .font(.title2)
-                    .foregroundStyle(Theme.accentGradient)
-                Text("Orbit").font(.title3.weight(.bold)).foregroundStyle(Theme.Colors.textPrimary)
-                Spacer()
+            AppHeader("Orbit", size: .compact) {
                 if model.isChecking { ProgressView().controlSize(.small) }
             }
             UpdateBanner(checker: model.updates)
             VStack(spacing: 0) {
                 ForEach(SuiteApp.all) { app in
                     AppRow(app: app, showsTagline: false)
-                    if app != SuiteApp.all.last { Divider().overlay(Theme.Colors.border) }
+                        .padding(.horizontal, Theme.Spacing.m)
+                        .padding(.vertical, 9)
+                    if app != SuiteApp.all.last { Hairline().padding(.leading, 64) }
                 }
             }
-            .padding(.horizontal, Theme.Spacing.m)
-            .background(RoundedRectangle(cornerRadius: Theme.cardRadius).fill(Theme.Colors.surface))
-            .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius).strokeBorder(Theme.Colors.border))
+            .panel(padding: 0, radius: 16)
 
             if model.updatesAvailable.count > 1 {
                 Button("Aktualizuj wszystko (\(model.updatesAvailable.count))") { Task { await model.updateAll() } }
-                    .buttonStyle(.borderedProminent)
-                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.glowWide)
             }
             if let error = model.checkError {
                 Text(error).font(.caption).foregroundStyle(Theme.Colors.warning)
             }
-            HStack {
+            HStack(spacing: 4) {
                 Button {
                     openWindow(id: OrbitApp.mainWindowID)
                     NSApp.activate(ignoringOtherApps: true)
                 } label: {
                     Label("Otwórz Orbit", systemImage: "macwindow")
                 }
+                .buttonStyle(.subtle)
+                Spacer()
                 Button {
                     Task { await model.checkReleases() }
                 } label: {
                     Image(systemName: "arrow.clockwise")
                 }
+                .buttonStyle(.circleIcon)
                 .help(Text("Sprawdź aktualizacje"))
+                .accessibilityLabel(Text("Sprawdź aktualizacje"))
                 .disabled(model.isChecking)
-                Spacer()
-                Button("Zakończ") { NSApp.terminate(nil) }
+                Button { NSApp.terminate(nil) } label: { Image(systemName: "power") }
+                    .buttonStyle(.circleIcon)
+                    .help(Text("Zakończ"))
+                    .accessibilityLabel(Text("Zakończ"))
                     .keyboardShortcut("q")
             }
-            .buttonStyle(.borderless)
-            .foregroundStyle(Theme.Colors.textSecondary)
         }
         .padding(Theme.Spacing.l)
         .frame(width: 380)
-        .background(Theme.Colors.background)
+        .background(AuroraBackground(radius: 280))
         .tint(Theme.Colors.accent)
         .onAppear { model.refreshLocal() }
     }
