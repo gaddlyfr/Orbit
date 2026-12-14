@@ -21,6 +21,16 @@
         }
       }
     },
+    "%@: nieoczekiwane zamknięcie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ quit unexpectedly"
+          }
+        }
+      }
+    },
     "Aktualizuj": {
       "localizations": {
         "en": {
@@ -57,6 +67,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "The app will reopen from Applications. If it is already installed there, the existing copy will open."
+          }
+        }
+      }
+    },
+    "Aplikacja zamknęła się nieoczekiwanie — szczegóły w panelu „Awarie” w oknie Orbit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app quit unexpectedly — see the Crashes panel in the Orbit window."
+          }
+        }
+      }
+    },
+    "Awaria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crashed"
+          }
+        }
+      }
+    },
+    "Awaria: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash: %@"
+          }
+        }
+      }
+    },
+    "Awarie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crashes"
           }
         }
       }
@@ -107,6 +157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Install updates automatically"
+          }
+        }
+      }
+    },
+    "Kopiuj diagnostykę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy diagnostics"
           }
         }
       }
@@ -201,6 +261,26 @@
         }
       }
     },
+    "Nieznany wyjątek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown exception"
+          }
+        }
+      }
+    },
+    "Nowa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New"
+          }
+        }
+      }
+    },
     "Nowa wersja pobiera się w tle, a aplikacja uruchamia się ponownie na sekundę — nic nie musisz klikać. Sprawdzanie łączy się tylko z publicznym API GitHuba; stara wersja trafia do Kosza.": {
       "localizations": {
         "en": {
@@ -211,12 +291,32 @@
         }
       }
     },
+    "Nowe awarie: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New crashes: %lld"
+          }
+        }
+      }
+    },
     "Orbit": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Orbit"
+          }
+        }
+      }
+    },
+    "Orbit czyta raporty awarii z ~/Library/Logs/DiagnosticReports. Nic nie wysyła — zgłoszenie na GitHubie tylko po kliknięciu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orbit reads crash reports from ~/Library/Logs/DiagnosticReports. Nothing is sent — a GitHub issue is opened only when you click."
           }
         }
       }
@@ -242,12 +342,52 @@
         }
       }
     },
+    "Ostatnie 30 dni. „Kopiuj diagnostykę” daje opis do wklejenia Claude albo do zgłoszenia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 30 days. “Copy diagnostics” gives a summary to paste to Claude or into an issue."
+          }
+        }
+      }
+    },
     "Otwórz Orbit": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open Orbit"
+          }
+        }
+      }
+    },
+    "Otwórz w Konsoli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Console"
+          }
+        }
+      }
+    },
+    "Oznacz jako przejrzane": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as reviewed"
+          }
+        }
+      }
+    },
+    "Oznacz wszystkie jako przejrzane": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark all as reviewed"
           }
         }
       }
@@ -362,6 +502,26 @@
         }
       }
     },
+    "Pokaż": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        }
+      }
+    },
+    "Pokaż raport w Finderze": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show report in Finder"
+          }
+        }
+      }
+    },
     "Pokaż w Finderze": {
       "localizations": {
         "en": {
@@ -382,6 +542,16 @@
         }
       }
     },
+    "Powiadamiaj o awariach moich aplikacji": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notify me when my apps crash"
+          }
+        }
+      }
+    },
     "Przenieś do Aplikacji": {
       "localizations": {
         "en": {
@@ -398,6 +568,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Move Orbit to Applications?"
+          }
+        }
+      }
+    },
+    "Skopiowano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
           }
         }
       }
@@ -504,6 +684,16 @@
         }
       }
     },
+    "Ta sama awaria %lld×, ostatnio: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same crash %lld×, most recently: %@"
+          }
+        }
+      }
+    },
     "Uruchamiaj Orbit po zalogowaniu": {
       "localizations": {
         "en": {
@@ -560,6 +750,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Wersja %@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ · %@"
+          }
+        }
+      }
+    },
+    "Więcej": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
           }
         }
       }
@@ -630,6 +840,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        }
+      }
+    },
+    "Zgłoś na GitHubie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report on GitHub"
+          }
+        }
+      }
+    },
+    "Żadna z aplikacji nie zamknęła się nieoczekiwanie w ostatnich 30 dniach.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None of the apps quit unexpectedly in the last 30 days."
           }
         }
       }
