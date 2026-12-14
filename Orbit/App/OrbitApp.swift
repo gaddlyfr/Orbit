@@ -13,8 +13,7 @@ struct OrbitApp: App {
                 .environment(model)
                 .preferredColorScheme(.dark)
         } label: {
-            Image(systemName: model.updatesAvailable.isEmpty ? "circle.hexagongrid.circle" : "circle.hexagongrid.circle.fill")
-                .accessibilityLabel(Text("Orbit"))
+            MenuBarLabel(model: model)
         }
         .menuBarExtraStyle(.window)
 
@@ -24,6 +23,24 @@ struct OrbitApp: App {
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 620, height: 720)
+    }
+}
+
+/// Ikona w pasku menu; przy okazji daje monitorowi awarii dostęp do `openWindow` (klik w powiadomienie otwiera okno).
+private struct MenuBarLabel: View {
+    let model: SuiteModel
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        Image(systemName: model.updatesAvailable.isEmpty && model.crashes.unseenCount == 0
+              ? "circle.hexagongrid.circle" : "circle.hexagongrid.circle.fill")
+            .accessibilityLabel(Text("Orbit"))
+            .onAppear {
+                model.crashes.openMainWindow = {
+                    openWindow(id: OrbitApp.mainWindowID)
+                    NSApp.activate(ignoringOtherApps: true)
+                }
+            }
     }
 }
 

@@ -19,6 +19,10 @@ struct AppRow: View {
                     if status.isRunning {
                         StatusPill("Działa", tone: .success)
                     }
+                    if model.crashes.unseenCount(bundleID: app.bundleID) > 0 {
+                        StatusPill("Awaria", tone: .warning)
+                            .help(Text("Aplikacja zamknęła się nieoczekiwanie — szczegóły w panelu „Awarie” w oknie Orbit."))
+                    }
                 }
                 if showsTagline {
                     Text(app.tagline).font(.caption).foregroundStyle(Theme.Colors.textSecondary).lineLimit(1)

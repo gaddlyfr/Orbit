@@ -56,6 +56,8 @@ struct MainWindow: View {
                     Label(error, systemImage: "exclamationmark.triangle.fill").font(.caption).foregroundStyle(Theme.Colors.warning)
                 }
 
+                CrashesPanel()
+
                 VStack(alignment: .leading, spacing: Theme.Spacing.m) {
                     PanelHeader("Ustawienia", symbol: "gearshape")
                     ToggleRow("Uruchamiaj Orbit po zalogowaniu", isOn: Binding(
@@ -68,6 +70,13 @@ struct MainWindow: View {
                               isOn: Binding(
                                   get: { model.autoUpdateApps },
                                   set: { model.autoUpdateApps = $0 }
+                              ))
+                    Hairline()
+                    ToggleRow("Powiadamiaj o awariach moich aplikacji",
+                              subtitle: "Orbit czyta raporty awarii z ~/Library/Logs/DiagnosticReports. Nic nie wysyła — zgłoszenie na GitHubie tylko po kliknięciu.",
+                              isOn: Binding(
+                                  get: { model.crashes.notificationsEnabled },
+                                  set: { model.crashes.notificationsEnabled = $0 }
                               ))
                     Hairline()
                     UpdateSettingsSection(checker: model.updates)

@@ -20,10 +20,33 @@ final class UISnapshotTests: XCTestCase {
         guard let dir = ProcessInfo.processInfo.environment["UI_SNAPSHOT_DIR"] else {
             throw XCTSkip("Ustaw TEST_RUNNER_UI_SNAPSHOT_DIR, żeby zrobić zrzuty.")
         }
+        // Przykładowe awarie: Ferry 2× ta sama (jedna nowa), Sift raz z komunikatem Swifta (przejrzana).
+        let crashDir = FileManager.default.temporaryDirectory.appending(path: "OrbitSnapshotCrashes-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: crashDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: crashDir) }
+        let stamp: (Double) -> String = { hoursAgo in
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.dateFormat = "yyyy-MM-dd HH:mm:ss.SS Z"
+            return formatter.string(from: Date().addingTimeInterval(-hoursAgo * 3600))
+        }
+        try CrashReportTests.ips(timestamp: stamp(0.2)).write(to: crashDir.appending(path: "Ferry-1.ips"))
+        try CrashReportTests.ips(timestamp: stamp(30)).write(to: crashDir.appending(path: "Ferry-2.ips"))
+        try CrashReportTests.ips(app: "Sift", bundleID: "com.local.sift", version: "1.4.0", incident: "sift",
+                                 timestamp: stamp(80), ownOffset: 4242,
+                                 asi: ["libswiftCore.dylib": ["Fatal error: Index out of range"]])
+            .write(to: crashDir.appending(path: "Sift-1.ips"))
+        let defaults = UserDefaults(suiteName: "OrbitSnapshot")!
+        defaults.removePersistentDomain(forName: "OrbitSnapshot")
+        defaults.set(Date().addingTimeInterval(-100 * 3600), forKey: "crashWatchSince")
+        defaults.set(["sift"], forKey: "seenCrashIDs")
+        let crashes = CrashMonitor(directories: [crashDir], defaults: defaults)
+        await crashes.scan()
+
         let model = SuiteModel(fetcher: Fetcher(), applicationDirectories: [URL(fileURLWithPath: "/Applications")],
-                               runningBundleIDs: { ["com.local.lumen"] })
+                               runningBundleIDs: { ["com.local.lumen"] }, crashes: crashes)
         await model.checkReleases()
-        try Snapshot.render(MainWindow().environment(model), width: 620, height: 980, to: dir, name: "orbit-main")
+        try Snapshot.render(MainWindow().environment(model), width: 620, height: 1400, to: dir, name: "orbit-main")
         try Snapshot.render(MenuBarView().environment(model), width: 380, to: dir, name: "orbit-menu")
     }
 }

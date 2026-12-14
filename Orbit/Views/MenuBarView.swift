@@ -11,6 +11,7 @@ struct MenuBarView: View {
                 if model.isChecking { ProgressView().controlSize(.small) }
             }
             UpdateBanner(checker: model.updates)
+            CrashAlertRow(openWindow: showMainWindow)
             VStack(spacing: 0) {
                 ForEach(SuiteApp.all) { app in
                     AppRow(app: app, showsTagline: false)
@@ -29,10 +30,7 @@ struct MenuBarView: View {
                 Text(error).font(.caption).foregroundStyle(Theme.Colors.warning)
             }
             HStack(spacing: 4) {
-                Button {
-                    openWindow(id: OrbitApp.mainWindowID)
-                    NSApp.activate(ignoringOtherApps: true)
-                } label: {
+                Button(action: showMainWindow) {
                     Label("Otwórz Orbit", systemImage: "macwindow")
                 }
                 .buttonStyle(.subtle)
@@ -57,6 +55,14 @@ struct MenuBarView: View {
         .frame(width: 380)
         .background(AuroraBackground(radius: 280))
         .tint(Theme.Colors.accent)
-        .onAppear { model.refreshLocal() }
+        .onAppear {
+            model.refreshLocal()
+            model.crashes.openMainWindow = showMainWindow
+        }
+    }
+
+    private func showMainWindow() {
+        openWindow(id: OrbitApp.mainWindowID)
+        NSApp.activate(ignoringOtherApps: true)
     }
 }
