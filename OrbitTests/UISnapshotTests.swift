@@ -47,6 +47,8 @@ final class UISnapshotTests: XCTestCase {
                                runningBundleIDs: { ["com.local.lumen"] }, crashes: crashes)
         await model.checkReleases()
         try Snapshot.render(MainWindow().environment(model), width: 620, height: 1400, to: dir, name: "orbit-main")
+        try Snapshot.render(MainWindow().environment(model), width: 620, height: 720, to: dir, name: "orbit-default")
+        try Snapshot.render(MainWindow().environment(model), width: 560, height: 600, to: dir, name: "orbit-minimum")
         try Snapshot.render(MenuBarView().environment(model), width: 380, to: dir, name: "orbit-menu")
     }
 }
@@ -55,7 +57,9 @@ final class UISnapshotTests: XCTestCase {
 @MainActor
 enum Snapshot {
     static func render<V: View>(_ view: V, width: CGFloat, height: CGFloat? = nil, to dir: String, name: String) throws {
-        let root = view.environment(\.colorScheme, .dark).preferredColorScheme(.dark)
+        let language = ProcessInfo.processInfo.environment["UI_SNAPSHOT_LANGUAGE"]
+        let root = view.environment(\.locale, language.map { Locale(identifier: $0) } ?? .current)
+            .environment(\.colorScheme, .dark).preferredColorScheme(.dark)
         let host = NSHostingView(rootView: root)
         host.appearance = NSAppearance(named: .darkAqua)
         host.frame = CGRect(x: 0, y: 0, width: width, height: height ?? 100)
