@@ -39,4 +39,28 @@ final class AccentTests: XCTestCase {
         reader.reload()
         XCTAssertEqual(reader.accent(for: "b"), .violet)
     }
+
+    @MainActor
+    func testApplyToAllAndOverrideOne() throws {
+        let dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let file = dir.appending(path: "Appearance.json")
+        let writer = AccentStore(file: file)
+        let ids = AccentPicker.appIDs
+        XCTAssertEqual(Set(ids).count, 6)
+        try writer.set(.custom(0x10ABCD), for: "com.local.lumen")
+        try writer.set(writer.accent(for: "com.local.lumen"), for: ids)
+        let reader = AccentStore(file: file)
+        for id in ids {
+            XCTAssertEqual(reader.accent(for: id), .custom(0x10ABCD))
+            XCTAssertEqual(reader.savedColor(for: id), .custom(0x10ABCD))
+        }
+        try writer.set(.white, for: ids)
+        try writer.set(.pink, for: AccentPicker.orbitID)
+        reader.reload()
+        XCTAssertEqual(reader.accent(for: AccentPicker.orbitID), .pink)
+        XCTAssertEqual(reader.accent(for: "com.local.lumen"), .white)
+        try writer.set(.violet, for: ids)
+        XCTAssertTrue(ids.allSatisfy { writer.accent(for: $0) == .violet })
+    }
 }

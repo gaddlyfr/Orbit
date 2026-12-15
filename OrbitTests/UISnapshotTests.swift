@@ -54,7 +54,7 @@ final class UISnapshotTests: XCTestCase {
         try colors.set(.white, for: "com.local.orbit")
         try colors.set(.mint, for: "com.local.ferry")
         try colors.set(.custom(0xE54788), for: "com.local.sift")
-        try Snapshot.render(AccentPicker(store: colors), width: 460, to: dir, name: "orbit-colors")
+        try Snapshot.render(AccentPicker(store: colors), width: 554, to: dir, name: "orbit-colors")
         try AccentStore.shared.set(.white, for: "com.local.orbit")
         defer { try? AccentStore.shared.set(.violet, for: "com.local.orbit") }
         try Snapshot.render(MainWindow().environment(model), width: 620, height: 720, to: dir, name: "orbit-white")
