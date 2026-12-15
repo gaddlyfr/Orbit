@@ -46,10 +46,16 @@ final class UISnapshotTests: XCTestCase {
         let model = SuiteModel(fetcher: Fetcher(), applicationDirectories: [URL(fileURLWithPath: "/Applications")],
                                runningBundleIDs: { ["com.local.lumen"] }, crashes: crashes)
         await model.checkReleases()
-        try Snapshot.render(MainWindow().environment(model), width: 620, height: 1400, to: dir, name: "orbit-main")
-        try Snapshot.render(MainWindow().environment(model), width: 620, height: 720, to: dir, name: "orbit-default")
-        try Snapshot.render(MainWindow().environment(model), width: 560, height: 600, to: dir, name: "orbit-minimum")
-        try Snapshot.render(MenuBarView().environment(model), width: 380, to: dir, name: "orbit-menu")
+        try Snapshot.render(MainWindow().environment(model), width: 580, height: 520, to: dir, name: "orbit-default")
+        try Snapshot.render(MainWindow().environment(model), width: 530, height: 490, to: dir, name: "orbit-minimum")
+        try Snapshot.render(MenuBarView().environment(model), width: 340, to: dir, name: "orbit-menu")
+        let empty = SuiteModel(fetcher: Fetcher(), applicationDirectories: [], runningBundleIDs: { [] })
+        await empty.checkReleases()
+        try Snapshot.render(MainWindow().environment(empty), width: 530, height: 490, to: dir, name: "orbit-catalog")
+        model.page = .crashes
+        try Snapshot.render(MainWindow().environment(model), width: 530, height: 490, to: dir, name: "orbit-crashes")
+        model.page = .settings
+        try Snapshot.render(MainWindow().environment(model), width: 580, height: 520, to: dir, name: "orbit-settings")
     }
 }
 
