@@ -5,48 +5,38 @@ import SwiftUI
 struct AppRow: View {
     @Environment(SuiteModel.self) private var model
     let app: SuiteApp
-    var compact = false
+    var showsTagline = true
 
     var body: some View {
         let status = model.status(of: app)
         let operation = model.operation(of: app)
-        let size: CGFloat = compact ? 30 : 38
-        HStack(spacing: compact ? 9 : 12) {
+        HStack(spacing: Theme.Spacing.m) {
             icon(status)
-                .frame(width: size, height: size)
-                .accessibilityHidden(true)
+                .frame(width: 44, height: 44)
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(app.name).fontWeight(.medium)
+                HStack(spacing: 8) {
+                    Text(app.name).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.Colors.textPrimary)
                     if status.isRunning {
-                        Circle().fill(.green).frame(width: 6, height: 6)
-                            .accessibilityLabel(Text("Działa")).help("Działa")
+                        StatusPill("Działa", tone: .success)
                     }
                     if model.crashes.unseenCount(bundleID: app.bundleID) > 0 {
-                        Image(systemName: "exclamationmark.triangle.fill")
-                            .font(.caption).foregroundStyle(Theme.Colors.warning)
-                            .accessibilityLabel(Text("Awaria"))
-                            .help("Aplikacja zamknęła się nieoczekiwanie — szczegóły w panelu „Awarie” w oknie Orbit.")
+                        StatusPill("Awaria", tone: .warning)
+                            .help(Text("Aplikacja zamknęła się nieoczekiwanie — szczegóły w panelu „Awarie” w oknie Orbit."))
                     }
                 }
-                if compact {
-                    version(status)
-                } else {
-                    Text(app.tagline).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                        .help(Text(app.tagline))
+                if showsTagline {
+                    Text(app.tagline).font(.caption).foregroundStyle(Theme.Colors.textSecondary).lineLimit(1)
                 }
+                Text(versionText(status))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(status.kind == .updateAvailable ? Theme.Colors.accentLight : Theme.Colors.textSecondary)
                 if case let .failed(message) = operation {
-                    Text(message).font(.caption).foregroundStyle(Theme.Colors.error)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Text(message).font(.caption).foregroundStyle(Theme.Colors.error).lineLimit(2)
                 }
             }
-            Spacer(minLength: 2)
-            if !compact { version(status).fixedSize() }
+            Spacer(minLength: Theme.Spacing.s)
             actions(status, operation: operation)
-                .controlSize(compact ? .small : .regular)
-                .frame(minWidth: compact ? 74 : 92, alignment: .trailing)
         }
-        .contentShape(Rectangle())
         .contextMenu {
             if status.installedURL != nil {
                 Button(status.isRunning ? "Zakończ" : "Uruchom") { status.isRunning ? model.quit(app) : model.open(app) }
@@ -61,26 +51,21 @@ struct AppRow: View {
         if let url = status.installedURL {
             Image(nsImage: NSWorkspace.shared.icon(forFile: url.path)).resizable()
         } else {
-            Image(systemName: app.symbol).font(.title2).foregroundStyle(.secondary)
+            IconTile(symbol: app.symbol, size: 40)
         }
     }
 
-    private func version(_ status: AppStatus) -> some View {
-        HStack(spacing: 5) {
-            if let installed = status.installedVersion {
-                Text(verbatim: installed).foregroundStyle(.secondary)
-            }
-            if status.kind == .updateAvailable {
-                Image(systemName: "arrow.right").font(.caption2).foregroundStyle(.secondary)
-            }
-            if status.kind == .updateAvailable || status.kind == .notInstalled,
-               let latest = status.latestVersionText {
-                Text(verbatim: latest)
-                    .foregroundStyle(status.kind == .updateAvailable ? Theme.Colors.accentLight : Theme.Colors.textSecondary)
-            }
+    private func versionText(_ status: AppStatus) -> String {
+        switch status.kind {
+        case .notInstalled:
+            return status.latestVersionText.map { String(localized: "Nie zainstalowano · najnowsza \($0)") } ?? String(localized: "Nie zainstalowano")
+        case .updateAvailable:
+            return String(localized: "\(status.installedVersion ?? "?") → \(status.latestVersionText ?? "?")")
+        case .upToDate:
+            return String(localized: "\(status.installedVersion ?? "?") · aktualna")
+        case .unknown:
+            return status.installedVersion.map { String(localized: "Wersja \($0)") } ?? ""
         }
-        .font(.caption.monospacedDigit())
-        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder
@@ -94,17 +79,17 @@ struct AppRow: View {
             switch status.kind {
             case .notInstalled:
                 Button("Zainstaluj") { Task { await model.installOrUpdate(app) } }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.glow)
                     .disabled(!status.canInstall)
             case .updateAvailable:
                 Button("Aktualizuj") { Task { await model.installOrUpdate(app) } }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.glow)
                     .disabled(!status.canInstall)
             case .upToDate, .unknown:
                 Button(status.isRunning ? "Zakończ" : "Uruchom") {
                     status.isRunning ? model.quit(app) : model.open(app)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.subtle)
             }
         }
     }

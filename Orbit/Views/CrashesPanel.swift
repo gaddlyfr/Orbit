@@ -8,17 +8,12 @@ struct CrashesPanel: View {
         let crashes = model.crashes
         let groups = crashes.groups
         VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                if groups.isEmpty {
-                    Text("Żadna z aplikacji nie zamknęła się nieoczekiwanie w ostatnich 30 dniach.")
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("Ostatnie 30 dni").font(.headline).accessibilityAddTraits(.isHeader)
-                }
-                Spacer()
+            PanelHeader("Awarie", symbol: "exclamationmark.octagon",
+                        subtitle: groups.isEmpty ? "Żadna z aplikacji nie zamknęła się nieoczekiwanie w ostatnich 30 dniach."
+                            : "Ostatnie 30 dni. „Kopiuj diagnostykę” daje krótki opis do wklejenia albo do zgłoszenia.") {
                 if crashes.unseenCount > 0 {
                     Button("Oznacz wszystkie jako przejrzane") { crashes.markAllSeen() }
-                        .buttonStyle(.bordered).controlSize(.small)
+                        .buttonStyle(.subtle)
                 }
             }
             .padding(.horizontal, Theme.Spacing.l)
@@ -30,6 +25,7 @@ struct CrashesPanel: View {
                     .padding(.vertical, Theme.Spacing.m)
             }
         }
+        .panel(padding: 0)
     }
 }
 
@@ -42,19 +38,17 @@ struct CrashGroupRow: View {
         let report = group.latest
         let crashes = model.crashes
         HStack(alignment: .top, spacing: Theme.Spacing.m) {
-            Image(systemName: group.isUnseen ? "exclamationmark.triangle.fill" : "checkmark.circle")
-                .foregroundStyle(group.isUnseen ? Theme.Colors.warning : Theme.Colors.textSecondary)
-                .accessibilityHidden(true)
+            IconTile(symbol: SuiteApp.all.first { $0.bundleID == report.bundleID }?.symbol ?? "circle.hexagongrid.circle", size: 32)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 8) {
                     Text(verbatim: "\(report.appName) \(report.appVersion)")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Theme.Colors.textPrimary)
                     if group.count > 1 {
-                        Text(verbatim: "\(group.count)×").font(.caption).foregroundStyle(.secondary)
+                        StatusPill(verbatim: "\(group.count)×", tone: .neutral)
                     }
                     if group.isUnseen {
-                        Text("Nowa").font(.caption).foregroundStyle(Theme.Colors.warning)
+                        StatusPill("Nowa", tone: .warning)
                     }
                 }
                 Text(verbatim: report.messages.first ?? report.reason)
@@ -81,7 +75,7 @@ struct CrashGroupRow: View {
                     Label(crashes.copiedReportID == report.id ? "Skopiowano" : "Kopiuj diagnostykę",
                           systemImage: crashes.copiedReportID == report.id ? "checkmark" : "doc.on.doc")
                 }
-                .buttonStyle(.bordered).controlSize(.small)
+                .buttonStyle(.subtle)
                 Menu {
                     Button("Zgłoś na GitHubie") { Task { await crashes.reportIssue(group) } }
                     Button("Otwórz w Konsoli") { crashes.openInConsole(report) }
@@ -133,10 +127,13 @@ struct CrashAlertRow: View {
                     .buttonStyle(.circleIcon)
                     .help(Text("Kopiuj diagnostykę"))
                     .accessibilityLabel(Text("Kopiuj diagnostykę"))
+                } else {
+                    Button("Pokaż", action: openWindow).buttonStyle(.subtle)
                 }
-                Button("Pokaż", action: openWindow).buttonStyle(.bordered).controlSize(.small)
             }
-            .padding(.vertical, 6)
+            .padding(Theme.Spacing.m)
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.Colors.warning.opacity(0.10)))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.Colors.warning.opacity(0.25)))
         }
     }
 }

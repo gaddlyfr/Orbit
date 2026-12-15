@@ -7,7 +7,7 @@ struct UpdateBanner: View {
     var body: some View {
         if let version = checker.justUpdatedTo, !checker.updateAvailable {
             HStack(spacing: Theme.Spacing.s) {
-                Image(systemName: "checkmark.circle").foregroundStyle(.secondary)
+                IconTile(symbol: "checkmark.seal.fill", size: 26)
                 Text("Zaktualizowano do wersji \(version)")
                     .font(.callout.weight(.medium))
                     .foregroundStyle(Theme.Colors.textPrimary)
@@ -22,7 +22,7 @@ struct UpdateBanner: View {
         } else if checker.updateAvailable {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: Theme.Spacing.s) {
-                    Image(systemName: "arrow.down.circle")
+                    IconTile(symbol: "arrow.down", size: 26)
                     Text("Dostępna wersja \(checker.latestVersionText)")
                         .font(.callout.weight(.medium))
                         .foregroundStyle(Theme.Colors.textPrimary)
@@ -38,10 +38,16 @@ struct UpdateBanner: View {
     }
 }
 
+/// Tło banerów: fioletowa poświata z jasną krawędzią.
 private struct BannerBackground: ViewModifier {
     func body(content: Content) -> some View {
-        content.padding(.vertical, 4)
-            .overlay(alignment: .bottom) { Divider() }
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        content
+            .padding(.vertical, 10)
+            .padding(.horizontal, 12)
+            .background(shape.fill(LinearGradient(colors: [Theme.Colors.accent.opacity(0.24), Theme.Colors.accent.opacity(0.10)],
+                                                  startPoint: .topLeading, endPoint: .bottomTrailing)))
+            .overlay(shape.strokeBorder(Theme.Colors.accentLight.opacity(0.30), lineWidth: 1))
     }
 }
 
