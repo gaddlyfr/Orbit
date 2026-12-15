@@ -85,6 +85,14 @@
     "Więcej": "More",
     "Zgłoś na GitHubie": "Report on GitHub",
     "Żadna z aplikacji nie zamknęła się nieoczekiwanie w ostatnich 30 dniach.": "None of the apps quit unexpectedly in the last 30 days.",
-    "Ostatnie 30 dni. „Kopiuj diagnostykę” daje krótki opis do wklejenia albo do zgłoszenia.": "Last 30 days. “Copy diagnostics” gives a short summary to paste anywhere or into an issue."
+    "Ostatnie 30 dni. „Kopiuj diagnostykę” daje krótki opis do wklejenia albo do zgłoszenia.": "Last 30 days. “Copy diagnostics” gives a short summary to paste anywhere or into an issue.",
+    "Aktualizacje": "Updates",
+    "Aktualizacje Orbit": "Orbit updates",
+    "Aktualizuj wszystko": "Update all",
+    "Aplikacje": "Apps",
+    "Awarie (%lld)": "Crashes (%lld)",
+    "Do zainstalowania": "Available to install",
+    "Zainstalowane": "Installed",
+    "Ostatnie 30 dni": "Last 30 days"
   }
 }

@@ -2,6 +2,7 @@
   "sourceLanguage": "pl",
   "strings": {
     "%@ · aktualna": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -12,6 +13,7 @@
       }
     },
     "%@ → %@": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -27,6 +29,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ quit unexpectedly"
+          }
+        }
+      }
+    },
+    "Aktualizacje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        }
+      }
+    },
+    "Aktualizacje Orbit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orbit updates"
           }
         }
       }
@@ -51,7 +73,18 @@
         }
       }
     },
+    "Aktualizuj wszystko": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update all"
+          }
+        }
+      }
+    },
     "Aktualizuj wszystko (%lld)": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -77,6 +110,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The app quit unexpectedly — see the Crashes panel in the Orbit window."
+          }
+        }
+      }
+    },
+    "Aplikacje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
           }
         }
       }
@@ -107,6 +150,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crashes"
+          }
+        }
+      }
+    },
+    "Awarie (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crashes (%lld)"
+          }
+        }
+      }
+    },
+    "Do zainstalowania": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available to install"
           }
         }
       }
@@ -242,6 +305,7 @@
       }
     },
     "Nie zainstalowano": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -252,6 +316,7 @@
       }
     },
     "Nie zainstalowano · najnowsza %@": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -333,6 +398,7 @@
       }
     },
     "Orbit sprawdza wersje na GitHubie co 6 godzin. Przy każdej instalacji pobiera paczkę z wydania, sprawdza podpis, wersję i identyfikator aplikacji, a starą wersję przenosi do Kosza.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -342,7 +408,18 @@
         }
       }
     },
+    "Ostatnie 30 dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 30 days"
+          }
+        }
+      }
+    },
     "Ostatnie 30 dni. „Kopiuj diagnostykę” daje krótki opis do wklejenia albo do zgłoszenia.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -775,6 +852,7 @@
       }
     },
     "Wszystkie moje aplikacje w jednym miejscu": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -784,7 +862,18 @@
         }
       }
     },
+    "Zainstalowane": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed"
+          }
+        }
+      }
+    },
     "Zainstalowane: %lld z %lld": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
