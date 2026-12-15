@@ -1,98 +1,140 @@
 import SwiftUI
 
-/// Główne okno: lista aplikacji z wersjami i ustawienia hubu.
 struct MainWindow: View {
     @Environment(SuiteModel.self) private var model
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                AppHeader("Orbit", subtitle: "Wszystkie moje aplikacje w jednym miejscu") {
-                    VStack(alignment: .trailing, spacing: 4) {
-                        Button {
-                            Task { await model.checkReleases() }
-                        } label: {
-                            Label("Sprawdź aktualizacje", systemImage: "arrow.clockwise")
-                        }
-                        .buttonStyle(.subtle)
-                        .keyboardShortcut("r")
-                        .disabled(model.isChecking)
-                        if let checked = model.lastChecked {
-                            Text("Sprawdzono \(checked.formatted(.relative(presentation: .named)))")
-                                .font(.caption)
-                                .foregroundStyle(Theme.Colors.textSecondary)
-                        }
-                    }
+        @Bindable var model = model
+        VStack(spacing: 0) {
+            Picker("Orbit", selection: $model.page) {
+                Text("Aplikacje").tag(SuiteModel.Page.apps)
+                if model.crashes.unseenCount > 0 {
+                    Text("Awarie (\(model.crashes.unseenCount))").tag(SuiteModel.Page.crashes)
+                } else {
+                    Text("Awarie").tag(SuiteModel.Page.crashes)
                 }
-
-                UpdateBanner(checker: model.updates)
-
-                VStack(spacing: 0) {
-                    HStack {
-                        Text("Zainstalowane: \(model.installedCount) z \(SuiteApp.all.count)")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.Colors.textPrimary)
-                        Spacer()
-                        if model.isChecking {
-                            ProgressView().controlSize(.small)
-                        }
-                        if !model.updatesAvailable.isEmpty {
-                            Button("Aktualizuj wszystko (\(model.updatesAvailable.count))") { Task { await model.updateAll() } }
-                                .buttonStyle(.glow)
-                        }
-                    }
-                    .padding(.horizontal, Theme.Spacing.l)
-                    .padding(.vertical, Theme.Spacing.m)
-                    Hairline()
-                    ForEach(SuiteApp.all) { app in
-                        AppRow(app: app)
-                            .padding(.horizontal, Theme.Spacing.l)
-                            .padding(.vertical, Theme.Spacing.m)
-                        if app != SuiteApp.all.last { Hairline().padding(.leading, 76) }
-                    }
-                }
-                .panel(padding: 0)
-
-                if let error = model.checkError {
-                    Label(error, systemImage: "exclamationmark.triangle.fill").font(.caption).foregroundStyle(Theme.Colors.warning)
-                }
-
-                CrashesPanel()
-
-                VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-                    PanelHeader("Ustawienia", symbol: "gearshape")
-                    ToggleRow("Uruchamiaj Orbit po zalogowaniu", isOn: Binding(
-                        get: { model.launchAtLogin },
-                        set: { model.setLaunchAtLogin($0) }
-                    ))
-                    Hairline()
-                    ToggleRow("Aktualizuj samodzielnie aplikacje, które nie są uruchomione",
-                              subtitle: "Uruchomione aplikacje aktualizują się same (pobierają nową wersję i uruchamiają się ponownie).",
-                              isOn: Binding(
-                                  get: { model.autoUpdateApps },
-                                  set: { model.autoUpdateApps = $0 }
-                              ))
-                    Hairline()
-                    ToggleRow("Powiadamiaj o awariach moich aplikacji",
-                              subtitle: "Orbit czyta raporty awarii z ~/Library/Logs/DiagnosticReports. Nic nie wysyła — zgłoszenie na GitHubie tylko po kliknięciu.",
-                              isOn: Binding(
-                                  get: { model.crashes.notificationsEnabled },
-                                  set: { model.crashes.notificationsEnabled = $0 }
-                              ))
-                    Hairline()
-                    UpdateSettingsSection(checker: model.updates)
-                    Text("Orbit sprawdza wersje na GitHubie co 6 godzin. Przy każdej instalacji pobiera paczkę z wydania, sprawdza podpis, wersję i identyfikator aplikacji, a starą wersję przenosi do Kosza.")
-                        .font(.caption)
-                        .foregroundStyle(Theme.Colors.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .card()
+                Text("Ustawienia").tag(SuiteModel.Page.settings)
             }
-            .padding(Theme.Spacing.xl)
+            .labelsHidden()
+            .pickerStyle(.segmented)
+            .frame(maxWidth: 350)
+            .padding(.vertical, 12)
+            Divider()
+            ScrollView {
+                switch model.page {
+                case .apps:
+                    VStack(alignment: .leading, spacing: 12) {
+                        UpdateBanner(checker: model.updates)
+                        group("Aktualizacje", model.updatesAvailable)
+                        group("Zainstalowane", model.library)
+                        group("Do zainstalowania", model.available)
+                        if let error = model.checkError {
+                            Label(error, systemImage: "exclamationmark.triangle")
+                                .font(.caption).foregroundStyle(Theme.Colors.warning)
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 14)
+                case .crashes: CrashesPanel()
+                case .settings: settings.padding(20)
+                }
+            }
+            .id(model.page)
+            if model.page == .apps {
+                Divider()
+                HStack(spacing: 8) {
+                    RefreshButton()
+                    if let checked = model.lastChecked {
+                        Text("Sprawdzono \(checked.formatted(.relative(presentation: .named)))")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    UpdateAllButton()
+                }
+                .padding(.horizontal, 18)
+                .frame(height: 48)
+            }
         }
-        .frame(minWidth: 560, minHeight: 600)
-        .background(AuroraBackground())
+        .frame(minWidth: 530, minHeight: 490)
+        .background(Color(nsColor: .windowBackgroundColor))
         .tint(Theme.Colors.accent)
         .onAppear { model.refreshLocal() }
+    }
+
+    @ViewBuilder
+    private func group(_ title: LocalizedStringKey, _ apps: [SuiteApp]) -> some View {
+        if !apps.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 6) {
+                    Text(title).fontWeight(.semibold).accessibilityAddTraits(.isHeader)
+                    Text(verbatim: String(apps.count)).foregroundStyle(.secondary)
+                }
+                .font(.callout)
+                .padding(.bottom, 3)
+                ForEach(apps) { app in
+                    if app != apps.first { Divider().padding(.leading, 50) }
+                    AppRow(app: app).padding(.vertical, 8)
+                }
+            }
+        }
+    }
+
+    private var settings: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            ToggleRow("Uruchamiaj Orbit po zalogowaniu", isOn: Binding(
+                get: { model.launchAtLogin },
+                set: { model.setLaunchAtLogin($0) }
+            ))
+            Hairline()
+            ToggleRow("Aktualizuj samodzielnie aplikacje, które nie są uruchomione",
+                      subtitle: "Uruchomione aplikacje aktualizują się same (pobierają nową wersję i uruchamiają się ponownie).",
+                      isOn: Binding(
+                          get: { model.autoUpdateApps },
+                          set: { model.autoUpdateApps = $0 }
+                      ))
+            Hairline()
+            ToggleRow("Powiadamiaj o awariach moich aplikacji",
+                      subtitle: "Orbit czyta raporty awarii z ~/Library/Logs/DiagnosticReports. Nic nie wysyła — zgłoszenie na GitHubie tylko po kliknięciu.",
+                      isOn: Binding(
+                          get: { model.crashes.notificationsEnabled },
+                          set: { model.crashes.notificationsEnabled = $0 }
+                      ))
+            Hairline()
+            Text("Aktualizacje Orbit").font(.headline).accessibilityAddTraits(.isHeader)
+            UpdateSettingsSection(checker: model.updates)
+        }
+    }
+}
+
+struct RefreshButton: View {
+    @Environment(SuiteModel.self) private var model
+
+    var body: some View {
+        if model.isChecking {
+            ProgressView().controlSize(.small).frame(width: 24, height: 24)
+                .accessibilityLabel(Text("Sprawdź aktualizacje"))
+        } else {
+            Button("Sprawdź aktualizacje", systemImage: "arrow.clockwise") {
+                Task { await model.checkReleases() }
+            }
+            .labelStyle(.iconOnly)
+            .buttonStyle(.borderless)
+            .frame(width: 24, height: 24)
+            .help("Sprawdź aktualizacje")
+            .keyboardShortcut("r")
+        }
+    }
+}
+
+struct UpdateAllButton: View {
+    @Environment(SuiteModel.self) private var model
+
+    var body: some View {
+        if model.updatesAvailable.count > 1 || model.updatingAll {
+            Button("Aktualizuj wszystko") { Task { await model.updateAll() } }
+                .buttonStyle(.borderedProminent)
+                .tint(Theme.Colors.accent)
+                .disabled(model.updatingAll || !model.updatesAvailable.contains { model.status(of: $0).canInstall })
+        }
     }
 }

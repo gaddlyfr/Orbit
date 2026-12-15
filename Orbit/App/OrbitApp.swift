@@ -22,7 +22,7 @@ struct OrbitApp: App {
                 .environment(model)
                 .preferredColorScheme(.dark)
         }
-        .defaultSize(width: 620, height: 720)
+        .defaultSize(width: 580, height: 520)
     }
 }
 
@@ -35,8 +35,9 @@ private struct MenuBarLabel: View {
         Image(systemName: model.updatesAvailable.isEmpty && model.crashes.unseenCount == 0
               ? "circle.hexagongrid.circle" : "circle.hexagongrid.circle.fill")
             .accessibilityLabel(Text("Orbit"))
-            .onAppear {
-                model.crashes.openMainWindow = {
+            .onAppear { [model, openWindow] in
+                model.crashes.openMainWindow = { [weak target = model] in
+                    target?.page = .crashes
                     openWindow(id: OrbitApp.mainWindowID)
                     NSApp.activate(ignoringOtherApps: true)
                 }
