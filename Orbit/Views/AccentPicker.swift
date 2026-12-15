@@ -17,6 +17,8 @@ private extension AppAccent {
 }
 
 struct AccentPicker: View {
+    static let orbitID = "com.local.orbit"
+    static let appIDs = [orbitID] + SuiteApp.all.map(\.bundleID)
     var store = AccentStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var failed = false
@@ -28,10 +30,10 @@ struct AccentPicker: View {
                 Spacer()
                 Button("Gotowe") { dismiss() }.keyboardShortcut(.defaultAction)
             }
-            Text("Kliknij próbnik po prawej, aby wybrać własny kolor. Pierwszy kolor przywraca domyślny wygląd.")
+            Text("Wybierz kolor w dowolnym wierszu. Przycisk obok próbnika skopiuje go do wszystkich aplikacji.")
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Divider()
-            row("Orbit", id: "com.local.orbit")
+            row("Orbit", id: Self.orbitID)
             ForEach(SuiteApp.all) { app in
                 row(app.name, id: app.bundleID)
             }
@@ -40,18 +42,18 @@ struct AccentPicker: View {
             }
         }
         .padding(18)
-        .frame(width: 460)
+        .frame(width: 554)
         .background(Color(nsColor: .windowBackgroundColor))
     }
 
     private func row(_ name: String, id: String) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 4) {
             Text(verbatim: name).fontWeight(.medium)
             Spacer()
             ForEach(AppAccent.presets, id: \.self) { color in
                 let selected = store.accent(for: id) == color
                 Button {
-                    apply(color, id: id)
+                    apply(color, ids: [id])
                 } label: {
                     Circle().fill(color.base)
                         .frame(width: 22, height: 22)
@@ -71,7 +73,7 @@ struct AccentPicker: View {
             let active = store.accent(for: id)
             let saved = store.savedColor(for: id)
             if let saved {
-                Button { apply(saved, id: id) } label: {
+                Button { apply(saved, ids: [id]) } label: {
                     Circle().fill(saved.base).frame(width: 22, height: 22)
                         .overlay(Circle().strokeBorder(.secondary))
                         .overlay {
@@ -89,17 +91,25 @@ struct AccentPicker: View {
             }
             ColorPicker("Własny kolor", selection: Binding(
                 get: { (store.savedColor(for: id) ?? store.accent(for: id)).base },
-                set: { if let rgb = AppAccent.rgb($0) { apply(.custom(rgb), id: id) } }
+                set: { if let rgb = AppAccent.rgb($0) { apply(.custom(rgb), ids: [id]) } }
             ), supportsOpacity: false)
             .labelsHidden()
             .accessibilityLabel(Text(verbatim: name + ", ") + Text("Własny kolor"))
             .help("Własny kolor")
+            Button("Dla wszystkich") {
+                apply(active, ids: Self.appIDs)
+            }
+            .controlSize(.small)
+            .fixedSize()
+            .disabled(Self.appIDs.allSatisfy { store.accent(for: $0) == active })
+            .help("Zastosuj do wszystkich")
+            .accessibilityLabel(Text(verbatim: name + ", ") + Text("Zastosuj do wszystkich"))
         }
     }
 
-    private func apply(_ accent: AppAccent, id: String) {
+    private func apply(_ accent: AppAccent, ids: [String]) {
         do {
-            try store.set(accent, for: id)
+            try store.set(accent, for: ids)
             failed = false
         } catch { failed = true }
     }

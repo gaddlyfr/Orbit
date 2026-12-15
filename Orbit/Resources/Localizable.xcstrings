@@ -131,6 +131,16 @@
         }
       }
     },
+    "Dla wszystkich": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to all"
+          }
+        }
+      }
+    },
     "Domyślny": {
       "localizations": {
         "en": {
@@ -202,6 +212,7 @@
       }
     },
     "Kliknij próbnik po prawej, aby wybrać własny kolor. Pierwszy kolor przywraca domyślny wygląd.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -905,6 +916,16 @@
         }
       }
     },
+    "Wybierz kolor w dowolnym wierszu. Przycisk obok próbnika skopiuje go do wszystkich aplikacji.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a color in any row. The button next to the color well copies it to all apps."
+          }
+        }
+      }
+    },
     "Własny kolor": {
       "localizations": {
         "en": {
@@ -971,6 +992,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        }
+      }
+    },
+    "Zastosuj do wszystkich": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to all apps"
           }
         }
       }
