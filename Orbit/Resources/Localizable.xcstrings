@@ -322,12 +322,12 @@
         }
       }
     },
-    "Nie udało się sprawdzić wszystkich aplikacji. Sprawdź połączenie z internetem.": {
+    "Nie udało się pobrać wszystkich wersji z GitHuba. Spróbuj ponownie później.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't check all apps. Check your internet connection."
+            "value": "Couldn't fetch all versions from GitHub. Try again later."
           }
         }
       }

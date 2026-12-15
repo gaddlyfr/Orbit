@@ -16,7 +16,7 @@
     "Masz najnowszą wersję (%@).": "You're up to date (%@).",
     "Nie udało się podmienić aplikacji: %@": "Couldn't replace the app: %@",
     "Nie udało się sprawdzić aktualizacji.": "Couldn't check for updates.",
-    "Nie udało się sprawdzić wszystkich aplikacji. Sprawdź połączenie z internetem.": "Couldn't check all apps. Check your internet connection.",
+    "Nie udało się pobrać wszystkich wersji z GitHuba. Spróbuj ponownie później.": "Couldn't fetch all versions from GitHub. Try again later.",
     "Nie zainstalowano": "Not installed",
     "Nie zainstalowano · najnowsza %@": "Not installed · latest %@",
     "Nowa wersja pobiera się w tle, a aplikacja uruchamia się ponownie na sekundę — nic nie musisz klikać. Sprawdzanie łączy się tylko z publicznym API GitHuba; stara wersja trafia do Kosza.": "The new version downloads in the background and the app restarts for a second — nothing to click. Checking only connects to GitHub's public API; the old version goes to the Trash.",

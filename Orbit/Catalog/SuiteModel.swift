@@ -154,7 +154,7 @@ final class SuiteModel {
                 if let release { statuses[id, default: AppStatus()].latest = release } else { failed = true }
             }
         }
-        checkError = failed ? String(localized: "Nie udało się sprawdzić wszystkich aplikacji. Sprawdź połączenie z internetem.") : nil
+        checkError = failed ? String(localized: "Nie udało się pobrać wszystkich wersji z GitHuba. Spróbuj ponownie później.") : nil
         lastChecked = Date()
         refreshLocal()
         await autoUpdate()
