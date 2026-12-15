@@ -51,6 +51,14 @@ struct AppStatus: Equatable, Sendable {
 @Observable
 @MainActor
 final class SuiteModel {
+    enum Page { case apps, crashes, settings }
+    var page: Page = .apps
+    var library: [SuiteApp] {
+        SuiteApp.all.filter { status(of: $0).kind != .updateAvailable && status(of: $0).installedURL != nil }
+    }
+    var available: [SuiteApp] { SuiteApp.all.filter { status(of: $0).installedURL == nil } }
+
+    private(set) var updatingAll = false
     private(set) var statuses: [String: AppStatus] = [:]
     private(set) var operations: [String: UpdateInstaller.State] = [:]
     private(set) var isChecking = false
@@ -208,6 +216,9 @@ final class SuiteModel {
     }
 
     func updateAll() async {
+        guard !updatingAll else { return }
+        updatingAll = true
+        defer { updatingAll = false }
         for app in updatesAvailable where status(of: app).canInstall {
             await installOrUpdate(app)
         }

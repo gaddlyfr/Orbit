@@ -45,7 +45,13 @@ final class SuiteModelTests: XCTestCase {
         XCTAssertNil(model.status(of: sift).installedURL)
         XCTAssertEqual(model.installTarget(for: lumen).path, dir.appending(path: "Lumen.app").path)
 
+        XCTAssertEqual(model.library.map(\.name), ["Lumen"])
+        XCTAssertEqual(model.available.count, 4)
         await model.checkReleases()
+        XCTAssertTrue(model.library.isEmpty)
+        let grouped = model.updatesAvailable + model.library + model.available
+        XCTAssertEqual(Set(grouped), Set(SuiteApp.all))
+        XCTAssertEqual(grouped.count, SuiteApp.all.count)
         XCTAssertEqual(model.status(of: lumen).kind, .updateAvailable)
         XCTAssertEqual(model.updatesAvailable.map(\.name), ["Lumen"])
         XCTAssertEqual(model.status(of: sift).kind, .notInstalled)
