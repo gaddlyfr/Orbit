@@ -111,6 +111,36 @@
         }
       }
     },
+    "Biały": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White"
+          }
+        }
+      }
+    },
+    "Bursztynowy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amber"
+          }
+        }
+      }
+    },
+    "Domyślny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default"
+          }
+        }
+      }
+    },
     "Dostępna nowa wersja: %@ (masz %@).": {
       "localizations": {
         "en": {
@@ -161,6 +191,16 @@
         }
       }
     },
+    "Kolory aplikacji": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App colors"
+          }
+        }
+      }
+    },
     "Kopiuj diagnostykę": {
       "localizations": {
         "en": {
@@ -171,12 +211,32 @@
         }
       }
     },
+    "Koralowy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coral"
+          }
+        }
+      }
+    },
     "Masz najnowszą wersję (%@).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "You're up to date (%@)."
+          }
+        }
+      }
+    },
+    "Miętowy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mint"
           }
         }
       }
@@ -241,6 +301,16 @@
         }
       }
     },
+    "Nie udało się zapisać koloru. Spróbuj ponownie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the color. Try again."
+          }
+        }
+      }
+    },
     "Nie zainstalowano": {
       "localizations": {
         "en": {
@@ -257,6 +327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not installed · latest %@"
+          }
+        }
+      }
+    },
+    "Niebieski": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue"
           }
         }
       }
@@ -572,6 +652,16 @@
         }
       }
     },
+    "Różowy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pink"
+          }
+        }
+      }
+    },
     "Skopiowano": {
       "localizations": {
         "en": {
@@ -780,6 +870,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "All my apps in one place"
+          }
+        }
+      }
+    },
+    "Wybierz akcent dla każdej aplikacji. Pierwszy kolor przywraca jej domyślny wygląd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an accent for each app. The first color restores its default appearance."
           }
         }
       }

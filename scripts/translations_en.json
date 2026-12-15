@@ -85,6 +85,16 @@
     "Więcej": "More",
     "Zgłoś na GitHubie": "Report on GitHub",
     "Żadna z aplikacji nie zamknęła się nieoczekiwanie w ostatnich 30 dniach.": "None of the apps quit unexpectedly in the last 30 days.",
-    "Ostatnie 30 dni. „Kopiuj diagnostykę” daje krótki opis do wklejenia albo do zgłoszenia.": "Last 30 days. “Copy diagnostics” gives a short summary to paste anywhere or into an issue."
+    "Ostatnie 30 dni. „Kopiuj diagnostykę” daje krótki opis do wklejenia albo do zgłoszenia.": "Last 30 days. “Copy diagnostics” gives a short summary to paste anywhere or into an issue.",
+    "Kolory aplikacji": "App colors",
+    "Wybierz akcent dla każdej aplikacji. Pierwszy kolor przywraca jej domyślny wygląd.": "Choose an accent for each app. The first color restores its default appearance.",
+    "Nie udało się zapisać koloru. Spróbuj ponownie.": "Could not save the color. Try again.",
+    "Biały": "White",
+    "Domyślny": "Default",
+    "Miętowy": "Mint",
+    "Niebieski": "Blue",
+    "Koralowy": "Coral",
+    "Bursztynowy": "Amber",
+    "Różowy": "Pink"
   }
 }

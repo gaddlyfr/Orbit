@@ -4,19 +4,33 @@ import SwiftUI
 struct MainWindow: View {
     @Environment(SuiteModel.self) private var model
 
+    @State private var choosingColors = false
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 AppHeader("Orbit", subtitle: "Wszystkie moje aplikacje w jednym miejscu") {
                     VStack(alignment: .trailing, spacing: 4) {
-                        Button {
-                            Task { await model.checkReleases() }
-                        } label: {
-                            Label("Sprawdź aktualizacje", systemImage: "arrow.clockwise")
+                        HStack(spacing: 8) {
+                            Button("Kolory aplikacji", systemImage: "paintpalette") { choosingColors.toggle() }
+                                .labelStyle(.iconOnly)
+                                .buttonStyle(.subtle)
+                                .help("Kolory aplikacji")
+                                .popover(isPresented: $choosingColors) { AccentPicker() }
+                            Button {
+                                Task { await model.checkReleases() }
+                            } label: {
+                                ViewThatFits(in: .horizontal) {
+                                    Label("Sprawdź aktualizacje", systemImage: "arrow.clockwise").fixedSize()
+                                    Image(systemName: "arrow.clockwise")
+                                }
+                            }
+                            .buttonStyle(.subtle)
+                            .help("Sprawdź aktualizacje")
+                            .accessibilityLabel(Text("Sprawdź aktualizacje"))
+                            .keyboardShortcut("r")
+                            .disabled(model.isChecking)
                         }
-                        .buttonStyle(.subtle)
-                        .keyboardShortcut("r")
-                        .disabled(model.isChecking)
                         if let checked = model.lastChecked {
                             Text("Sprawdzono \(checked.formatted(.relative(presentation: .named)))")
                                 .font(.caption)
