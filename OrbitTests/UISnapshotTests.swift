@@ -53,7 +53,8 @@ final class UISnapshotTests: XCTestCase {
         let colors = AccentStore(file: nil)
         try colors.set(.white, for: "com.local.orbit")
         try colors.set(.mint, for: "com.local.ferry")
-        try Snapshot.render(AccentPicker(store: colors), width: 380, to: dir, name: "orbit-colors")
+        try colors.set(.custom(0xE54788), for: "com.local.sift")
+        try Snapshot.render(AccentPicker(store: colors), width: 460, to: dir, name: "orbit-colors")
         try AccentStore.shared.set(.white, for: "com.local.orbit")
         defer { try? AccentStore.shared.set(.violet, for: "com.local.orbit") }
         try Snapshot.render(MainWindow().environment(model), width: 620, height: 720, to: dir, name: "orbit-white")
