@@ -1,4 +1,5 @@
 import AppKit
+import GaddlyUI
 import SwiftUI
 import XCTest
 @testable import Orbit
@@ -49,6 +50,14 @@ final class UISnapshotTests: XCTestCase {
         try Snapshot.render(MainWindow().environment(model), width: 620, height: 1400, to: dir, name: "orbit-main")
         try Snapshot.render(MainWindow().environment(model), width: 620, height: 720, to: dir, name: "orbit-default")
         try Snapshot.render(MainWindow().environment(model), width: 560, height: 600, to: dir, name: "orbit-minimum")
+        let colors = AccentStore(file: nil)
+        try colors.set(.white, for: "com.local.orbit")
+        try colors.set(.mint, for: "com.local.ferry")
+        try Snapshot.render(AccentPicker(store: colors), width: 380, to: dir, name: "orbit-colors")
+        try AccentStore.shared.set(.white, for: "com.local.orbit")
+        defer { try? AccentStore.shared.set(.violet, for: "com.local.orbit") }
+        try Snapshot.render(MainWindow().environment(model), width: 620, height: 720, to: dir, name: "orbit-white")
+        try AccentStore.shared.set(.violet, for: "com.local.orbit")
         try Snapshot.render(MenuBarView().environment(model), width: 380, to: dir, name: "orbit-menu")
     }
 }
