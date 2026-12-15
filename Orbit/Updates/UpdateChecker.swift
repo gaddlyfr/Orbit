@@ -46,9 +46,29 @@ struct GitHubReleaseFetcher: ReleaseFetching {
         request.setValue("\(repository)-UpdateCheck", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await URLSession.shared.data(for: request)
         if let http = response as? HTTPURLResponse, http.statusCode != 200 {
+            if http.statusCode == 403 || http.statusCode == 429 {
+                // Przekierowanie strony wydania nie zużywa limitu publicznego API.
+                guard let page = URL(string: "https://github.com/\(Self.owner)/\(repository)/releases/latest") else { throw URLError(.badURL) }
+                var probe = URLRequest(url: page, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+                probe.httpMethod = "HEAD"
+                let (_, result) = try await URLSession.shared.data(for: probe)
+                guard let response = result as? HTTPURLResponse, response.statusCode == 200,
+                      let target = response.url else { throw URLError(.badServerResponse) }
+                return try Self.releaseFromRedirect(target, repository: repository)
+            }
             throw URLError(.badServerResponse)
         }
         return try Self.parse(data)
+    }
+
+    static func releaseFromRedirect(_ target: URL, repository: String) throws -> AppRelease {
+        let base = "https://github.com/\(owner)/\(repository)/releases"
+        let tag = target.lastPathComponent
+        guard target.absoluteString == "\(base)/tag/\(tag)",
+              tag.wholeMatch(of: /v[0-9]+\.[0-9]+\.[0-9]+/) != nil,
+              let zip = URL(string: "\(base)/download/\(tag)/\(repository)-\(tag.dropFirst()).zip"),
+              UpdateInstaller.isTrustedDownload(zip) else { throw URLError(.cannotParseResponse) }
+        return AppRelease(version: tag, url: target, publishedAt: nil, downloadURL: zip)
     }
 
     static func parse(_ data: Data) throws -> AppRelease {

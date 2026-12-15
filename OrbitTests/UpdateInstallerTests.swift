@@ -2,6 +2,17 @@ import XCTest
 @testable import Orbit
 
 final class UpdateInstallerTests: XCTestCase {
+    func testReleaseRedirect() throws {
+        let base = "https://github.com/gaddlyfr/Orbit/releases"
+        let release = try GitHubReleaseFetcher.releaseFromRedirect(URL(string: "\(base)/tag/v1.3.0")!, repository: "Orbit")
+        XCTAssertEqual(release.downloadURL?.absoluteString, "\(base)/download/v1.3.0/Orbit-1.3.0.zip")
+        for invalid in ["\(base)/tag/v1.3.0-beta", "\(base)/latest", "https://example.org/tag/v1.3.0",
+                        "https://github.com/gaddlyfr/Ferry/releases/tag/v1.3.0"] {
+            XCTAssertThrowsError(try GitHubReleaseFetcher.releaseFromRedirect(URL(string: invalid)!, repository: "Orbit"))
+        }
+    }
+
+
     private var work: URL!
 
     override func setUpWithError() throws {
