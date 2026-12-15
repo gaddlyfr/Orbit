@@ -171,6 +171,16 @@
         }
       }
     },
+    "Gotowe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
     "Instalowanie…": {
       "localizations": {
         "en": {
@@ -187,6 +197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Install updates automatically"
+          }
+        }
+      }
+    },
+    "Kliknij próbnik po prawej, aby wybrać własny kolor. Pierwszy kolor przywraca domyślny wygląd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click the color well on the right to choose a custom color. The first color restores the default."
           }
         }
       }
@@ -875,11 +895,22 @@
       }
     },
     "Wybierz akcent dla każdej aplikacji. Pierwszy kolor przywraca jej domyślny wygląd.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Choose an accent for each app. The first color restores its default appearance."
+          }
+        }
+      }
+    },
+    "Własny kolor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom color"
           }
         }
       }

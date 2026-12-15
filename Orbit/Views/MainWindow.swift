@@ -16,7 +16,7 @@ struct MainWindow: View {
                                 .labelStyle(.iconOnly)
                                 .buttonStyle(.subtle)
                                 .help("Kolory aplikacji")
-                                .popover(isPresented: $choosingColors) { AccentPicker() }
+                                .sheet(isPresented: $choosingColors) { AccentPicker() }
                             Button {
                                 Task { await model.checkReleases() }
                             } label: {

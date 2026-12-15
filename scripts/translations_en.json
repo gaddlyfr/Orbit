@@ -95,6 +95,9 @@
     "Niebieski": "Blue",
     "Koralowy": "Coral",
     "Bursztynowy": "Amber",
-    "Różowy": "Pink"
+    "Różowy": "Pink",
+    "Własny kolor": "Custom color",
+    "Gotowe": "Done",
+    "Kliknij próbnik po prawej, aby wybrać własny kolor. Pierwszy kolor przywraca domyślny wygląd.": "Click the color well on the right to choose a custom color. The first color restores the default."
   }
 }
