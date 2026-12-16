@@ -292,6 +292,16 @@
         }
       }
     },
+    "Nie udało się pobrać wszystkich wersji z GitHuba. Spróbuj ponownie później.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't fetch all versions from GitHub. Try again later."
+          }
+        }
+      }
+    },
     "Nie udało się podmienić aplikacji: %@": {
       "localizations": {
         "en": {
@@ -318,16 +328,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't check for updates."
-          }
-        }
-      }
-    },
-    "Nie udało się pobrać wszystkich wersji z GitHuba. Spróbuj ponownie później.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't fetch all versions from GitHub. Try again later."
           }
         }
       }
@@ -791,6 +791,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mac cleanup and optimization"
+          }
+        }
+      }
+    },
+    "Statystyki Twojego kodu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stats for your code"
           }
         }
       }

@@ -47,7 +47,7 @@ final class AccentTests: XCTestCase {
         let file = dir.appending(path: "Appearance.json")
         let writer = AccentStore(file: file)
         let ids = AccentPicker.appIDs
-        XCTAssertEqual(Set(ids).count, 6)
+        XCTAssertEqual(Set(ids).count, 7)
         try writer.set(.custom(0x10ABCD), for: "com.local.lumen")
         try writer.set(writer.accent(for: "com.local.lumen"), for: ids)
         let reader = AccentStore(file: file)

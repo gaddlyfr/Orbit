@@ -101,6 +101,7 @@
     "Kliknij próbnik po prawej, aby wybrać własny kolor. Pierwszy kolor przywraca domyślny wygląd.": "Click the color well on the right to choose a custom color. The first color restores the default.",
     "Dla wszystkich": "Apply to all",
     "Zastosuj do wszystkich": "Apply to all apps",
-    "Wybierz kolor w dowolnym wierszu. Przycisk obok próbnika skopiuje go do wszystkich aplikacji.": "Choose a color in any row. The button next to the color well copies it to all apps."
+    "Wybierz kolor w dowolnym wierszu. Przycisk obok próbnika skopiuje go do wszystkich aplikacji.": "Choose a color in any row. The button next to the color well copies it to all apps.",
+    "Statystyki Twojego kodu": "Stats for your code"
   }
 }
